@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interaktiv Zamonaviy Sayt</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>My Awesome Website</h1>
+      <nav>
+        <ul class="menu">
+          <li><a href="#home">Bosh sahifa</a></li>
+          <li><a href="#about">Biz haqimizda</a></li>
+          <li><a href="#services">Xizmatlar</a></li>
+          <li><a href="#contact">Bog'lanish</a></li>
+        </ul>
+        <div class="burger-menu" id="burger-menu">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <h2>Interaktiv va Zamonaviy Saytga Xush Kelibsiz!</h2>
+        <p>Bu sayt HTML, CSS va JavaScript yordamida yaratildi.</p>
+        <button id="learn-more-btn">Ko‘proq ma’lumot</button>
+      </div>
+    </section>
+
+    <section id="about" class="info">
+      <div class="container">
+        <h2>Biz haqimizda</h2>
+        <p>Biz eng yaxshi veb yechimlarni taqdim etamiz. Bizning jamoamiz professional va tajribali.</p>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="container">
+        <h2>Xizmatlarimiz</h2>
+        <div class="service-list">
+          <div class="service-item">
+            <h3>Veb Dasturlash</h3>
+            <p>Eng so‘nggi texnologiyalar bilan zamonaviy saytlar yaratamiz.</p>
+          </div>
+          <div class="service-item">
+            <h3>Grafik Dizayn</h3>
+            <p>Chiroyli va professional dizaynlar tayyorlaymiz.</p>
+          </div>
+          <div class="service-item">
+            <h3>SEO Optimizatsiya</h3>
+            <p>Saytingiz qidiruv tizimlarida yuqori o‘rinlarda bo‘lishiga yordam beramiz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Bog‘lanish</h2>
+        <form id="contact-form">
+          <label for="name">Ismingiz:</label>
+          <input type="text" id="name" name="name" required />
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="message">Xabar:</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+
+          <button type="submit">Yuborish</button>
+        </form>
+        <div id="form-message"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 My Awesome Website. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <style>
+      
+  /* Reset va
+ asosiy sozlamalar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+  }
+  
+  .container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  /* Header */
+  header {
+    background-color: #007BFF;
+    color: #fff;
+    padding: 20px 0;
+  }
+  
+  header h1 {
+    text-align: center;
+    font-size: 2.5rem;
+  }
+  
+  nav {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+  }
+  
+  .menu li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+  }
+  
+  .menu li a:hover {
+    color: #ffc107;
+  }
+  
+  /* Burger menyu - mobil uchun */
+  .burger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 30px;
+    justify-content: space-between;
+  }
+  
+  .burger-menu div {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+  }
+  
+  /* Hero bo‘lim */
+  .hero {
+    background: linear-gradient(rgba(0, 123, 255, 0.8), rgba(0, 123, 255, 0.8)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    color: #fff;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .hero h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+  .hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+  }
+  
+  .hero button {
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    border: none;
+    background-color: #ffc107;
+    color: #333;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .hero button:hover {
+    background-color: #e0a800;
+  }
+  
+  /* Info bo‘lim */
+  .info {
+    padding: 40px 0;
+    background-color: white;
+    text-align: center;
+  }
+  
+  .info h2 {
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    color: #007BFF;
+  }
+  
+  .info p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  /* Services bo‘lim */
+  .services {
+    padding: 40px 0;
+    background-color: #f2f6fa;
+  }
+  
+  .services h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #f1f4f8;
+  }
+  
+  .service-list {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .service-item {
+    background-color: rgb(249, 247, 247);
+    padding: 20px;
+    flex-basis: 30%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  
+  .service-item:hover {
+    transform: translateY(-10px);
+  }
+  
+  .service-item h3 {
+    margin-bottom: 15px;
+    color: #f5ecec;
+  }
+  
+  .service-item p {
+    color: #f6f2f2;
+    font-size: 1rem;
+  }
+  
+  /* Contact bo‘lim */
+  .contact {
+    padding: 40px 0;
+    background-color: white;
+  }
+  
+  .contact h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #007BFF;
+  }
+  
+  form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    border-color: #007BFF;
+    outline: none;
+  }
+  
+  button[type="submit"] {
+    background-color: #007BFF;
+    color: white;
+    font-weight: 700;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  
+  button[type="submit"]:hover {
+    background-color: #0056b3;
+  }
+  
+  #form-message {
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  /* Footer */
+  footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 30px;
+    font-size: 0.9rem;
+  }
+  
+  /* Responsive dizayn */
+  @media (max-width: 768px) {
+    .menu {
+      display: none;
+      flex-direction: column;
+      background-color: #007BFF;
+      position: absolute;
+      right: 0;
+      top: 60px;
+      width: 200px;
+      border-radius: 0 0 0 10px;
+    }
+  
+    .menu.show {
+      display: flex;
+    }
+  
+    .burger-menu {
+      display: flex;
+    }
+  
+    .service-list {
+      flex-direction: column;
+      gap: 15px;
+    }
+  
+    .service-item {
+      flex-basis: 100%;
+    }
+  
+    .hero h2 {
+      font-size: 2rem;
+    }
+  
+    .hero p {
+      font-size: 1rem;
+    }
+  }
+  </style>
+</body>
+</html>
+  <script>
+// Burger menyu toggling - mobil uchun
+const burgerMenu = document.getElementById('burger-menu');
+const menu = document.querySelector('.menu');
+
+burgerMenu.addEventListener('click', () => {
+  menu.classList.toggle('show');
+});
+
+// "Ko‘proq ma’lumot" tugmasi bosilganda "Biz haqimizda" bo‘limiga scroll qilish
+const learnMoreBtn = document.getElementById('learn-more-btn');
+const aboutSection = document.getElementById('about');
+
+learnMoreBtn.addEventListener('click', () => {
+  aboutSection.scrollIntoView({ behavior: 'smooth' });
+});
+
+// Kontakt formasi uchun validatsiya va yuborish
+const contactForm = document.getElementById('contact-form');
+const formMessage = document.getElementById('form-message');
+
+contactForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  // Form ma’lumotlarini olish
+  const name = contactForm.name.value.trim();
+  const email = contactForm.email.value.trim();
+  const message = contactForm.message.value.trim();
+
+  // Oddiy validatsiya
+  if (name === '' || email === '' || message === '') {
+    formMessage.style.color = 'red';
+    formMessage.textContent = 'Iltimos, barcha maydonlarni to‘ldiring.';
+    return;
+  }
+
+  if (!validateEmail(email)) {
+    formMessage.style.color = 'red';
+    formMessage.textContent = 'Iltimos, to‘g‘ri email kiriting.';
+    return;
+  }
+
+  // Agar hammasi yaxshi bo‘lsa, xabarni yuborish (demo uchun alert)
+  formMessage.style.color = 'green';
+  formMessage.textContent = 'Xabaringiz muvaffaqiyatli yuborildi!';
+
+  // Formani tozalash
+  contactForm.reset();
+});
+
+// Emailni oddiy tekshirish funksiyasi
+function validateEmail(email) {
+  const re = /\S+@\S+\.\S+/;
+  return re.test(email);
+}
+  </script>
